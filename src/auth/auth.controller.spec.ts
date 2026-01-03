@@ -1,0 +1,23 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+
+describe('AuthController', () => {
+  let appController: AuthController;
+  beforeEach(async () => {
+    const app: TestingModule = await Test.createTestingModule({
+      controllers: [AuthController],
+      providers: [AuthService],
+    }).compile();
+
+    appController = app.get<AuthController>(AuthController);
+  });
+
+  describe('register', () => {
+    it('should return registration message', () => {
+      expect(appController.register()).toEqual({
+        messege: 'user register successfully',
+      });
+    });
+  });
+});
